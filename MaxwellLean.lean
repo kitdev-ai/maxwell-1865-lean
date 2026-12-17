@@ -1,0 +1,12 @@
+import MaxwellLean.Calculus
+import MaxwellLean.VectorCalculus
+import MaxwellLean.VectorIdentities
+import MaxwellLean.Maxwell1865
+import MaxwellLean.Maxwell1865Full
+import MaxwellLean.Gauge
+import MaxwellLean.ExtendedElectrodynamics
+import MaxwellLean.ScalarNoGo
+import MaxwellLean.Heaviside
+import MaxwellLean.SignAssignments
+import MaxwellLean.Examples
+import MaxwellLean.PhyslibBridge

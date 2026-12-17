@@ -1,0 +1,34 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  no-sorry:
+    name: No sorry in source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check for sorry/admit outside comments
+        run: python3 scripts/check-no-sorry.py MaxwellLean.lean MaxwellLean
+
+  build:
+    name: lake build
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      # Installs elan and the toolchain from lean-toolchain, runs `lake exe cache get`
+      # (Mathlib build cache) and then `lake build`. Physlib's own modules have no cache
+      # and are compiled from source on a cold run; the GitHub cache keeps them afterwards.
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          use-mathlib-cache: true
+          build: true
+          test: false
+          lint: false
